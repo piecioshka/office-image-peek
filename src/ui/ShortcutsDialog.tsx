@@ -12,7 +12,8 @@ const SHORTCUTS: { keys: string[]; label: MessageKey }[] = [
   { keys: ['O'], label: 'shortcutOpen' },
   { keys: ['A'], label: 'shortcutSelectAll' },
   { keys: ['Shift'], label: 'shortcutRange' },
-  { keys: ['D'], label: 'shortcutDownload' },
+  { keys: ['S'], label: 'shortcutDownload' },
+  { keys: ['D'], label: 'switchTheme' },
 ];
 
 export function ShortcutsDialog({

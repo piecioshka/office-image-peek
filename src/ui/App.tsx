@@ -23,6 +23,7 @@ import { ImagePreview } from './ImagePreview';
 import { findAsset, useReleaseUrls } from './useObjectUrl';
 import { usePreviewRoute } from './usePreviewRoute';
 import { ImagePanel, type PanelActions } from './ImagePanel';
+import { usePreferences } from './preferences';
 import { SlideList } from './SlideList';
 import { SlideView } from './SlideView';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -232,7 +233,10 @@ function useClosingPreview(
 }
 
 /** Global shortcuts; the latest callbacks are read through a ref. */
-function useAppShortcuts(input: ShortcutActions & { enabled: boolean }): void {
+function useAppShortcuts(
+  input: Omit<ShortcutActions, 'toggleTheme'> & { enabled: boolean },
+): void {
+  const { toggleTheme } = usePreferences();
   const latest = useRef(input);
   useEffect(() => {
     latest.current = input;
@@ -244,9 +248,10 @@ function useAppShortcuts(input: ShortcutActions & { enabled: boolean }): void {
       moveSlide: (delta) => latest.current.moveSlide(delta),
       selectAll: () => latest.current.selectAll(),
       download: () => latest.current.download(),
+      toggleTheme,
       closePreview: () => latest.current.closePreview(),
     }),
-    [],
+    [toggleTheme],
   );
   useShortcuts(actions, input.enabled);
 }

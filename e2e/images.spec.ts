@@ -78,7 +78,7 @@ test('falls back to a ZIP whose entries match their sources', async ({
   await openDemo(page);
   await page.keyboard.press('a');
   const pending = page.waitForEvent('download');
-  await page.keyboard.press('d');
+  await page.keyboard.press('s');
   const download = await pending;
   expect(download.suggestedFilename()).toBe('demo-images.zip');
   const entries = unzipSync(await readDownload(download));
@@ -127,13 +127,13 @@ test('a slide chip jumps to that slide', async ({ page }) => {
   );
 });
 
-test('D downloads right after ticking a tile checkbox', async ({ page }) => {
+test('S downloads right after ticking a tile checkbox', async ({ page }) => {
   await page.addInitScript(() => {
     Reflect.deleteProperty(window, 'showDirectoryPicker');
   });
   await openDemo(page);
   await page.getByRole('checkbox', { name: 'demo-slajd-02-01.png' }).click();
   const pending = page.waitForEvent('download');
-  await page.keyboard.press('d');
+  await page.keyboard.press('s');
   expect((await pending).suggestedFilename()).toBe('demo-images.zip');
 });

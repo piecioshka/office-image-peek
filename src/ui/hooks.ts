@@ -86,6 +86,7 @@ export interface ShortcutActions {
   moveSlide(delta: number | 'first' | 'last'): void;
   selectAll(): void;
   download(): void;
+  toggleTheme(): void;
   closePreview(): void;
 }
 
@@ -96,8 +97,10 @@ function runShortcut(key: string, actions: ShortcutActions): boolean {
     O: actions.open,
     a: actions.selectAll,
     A: actions.selectAll,
-    d: actions.download,
-    D: actions.download,
+    s: actions.download,
+    S: actions.download,
+    d: actions.toggleTheme,
+    D: actions.toggleTheme,
     ArrowUp: () => actions.moveSlide(-1),
     ArrowDown: () => actions.moveSlide(1),
     ArrowLeft: () => actions.moveSlide(-1),
@@ -124,6 +127,10 @@ export function useShortcuts(actions: ShortcutActions, enabled: boolean): void {
         return;
       }
       if (isTextField(event.target)) {
+        return;
+      }
+      // Holding D down must not make the theme flicker.
+      if (event.repeat && event.key.toLowerCase() === 'd') {
         return;
       }
       if (runShortcut(event.key, actions)) {

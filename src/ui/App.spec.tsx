@@ -226,6 +226,21 @@ describe('App shell', () => {
     expect(dialog?.hasAttribute('open')).toBe(false);
   });
 
+  it('switches the theme with D, but not under the shortcuts dialog', async () => {
+    const { container } = render(<App />);
+    const theme = () => document.documentElement.dataset.theme;
+    document.documentElement.dataset.theme = 'light';
+    await userEvent.click(container);
+    await userEvent.keyboard('d');
+    expect(theme()).toBe('dark');
+    await userEvent.keyboard('{Shift>}D{/Shift}');
+    expect(theme()).toBe('light');
+    await userEvent.keyboard('?');
+    await userEvent.keyboard('d');
+    expect(theme()).toBe('light');
+    await userEvent.keyboard('{Escape}');
+  });
+
   it('keeps A working while a tile checkbox has focus', async () => {
     const { container } = render(<App />);
     const pic = (media: string) => ({
